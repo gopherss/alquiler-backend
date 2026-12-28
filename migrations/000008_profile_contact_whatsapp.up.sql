@@ -1,0 +1,1 @@
+ALTER TABLE user_profiles ADD COLUMN contact_whatsapp BOOLEAN NOT NULL DEFAULT TRUE;

@@ -1,0 +1,1 @@
+ALTER TABLE listings ADD COLUMN images JSONB NOT NULL DEFAULT '[]'::jsonb;

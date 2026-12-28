@@ -1,0 +1,1118 @@
+basePath: /
+definitions:
+  alquilerbackend_internal_pagination.Result-internal_listings_Response:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/internal_listings.Response'
+        type: array
+      limit:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  alquilerbackend_internal_profiles.Response:
+    properties:
+      address:
+        type: string
+      birth_date:
+        type: string
+      completed_at:
+        type: string
+      contact_whatsapp:
+        type: boolean
+      dni:
+        type: string
+      first_name:
+        type: string
+      has_pets:
+        type: boolean
+      is_owner:
+        type: boolean
+      is_smoker:
+        type: boolean
+      is_tenant:
+        type: boolean
+      maternal_last_name:
+        type: string
+      occupants:
+        type: integer
+      paternal_last_name:
+        type: string
+      phone:
+        type: string
+      status:
+        type: string
+      user_id:
+        type: integer
+    type: object
+  internal_admin.ContactResponse:
+    properties:
+      email:
+        type: string
+    type: object
+  internal_admin.ErrorResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  internal_admin.StatusRequest:
+    properties:
+      reason:
+        type: string
+      status:
+        type: string
+    type: object
+  internal_admin.UserResponse:
+    properties:
+      created_at:
+        type: string
+      disabled_at:
+        type: string
+      disabled_reason:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      role:
+        type: string
+      status:
+        type: string
+    type: object
+  internal_auth.AuthResponse:
+    properties:
+      expires_at:
+        type: string
+      profile:
+        $ref: '#/definitions/alquilerbackend_internal_profiles.Response'
+      refresh_token:
+        type: string
+      token:
+        type: string
+      token_type:
+        type: string
+      user:
+        $ref: '#/definitions/internal_auth.UserResponse'
+    type: object
+  internal_auth.ChangePasswordRequest:
+    properties:
+      current_password:
+        type: string
+      new_password:
+        type: string
+    type: object
+  internal_auth.ErrorResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  internal_auth.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  internal_auth.LogoutRequest:
+    properties:
+      refresh_token:
+        type: string
+    type: object
+  internal_auth.RefreshRequest:
+    properties:
+      refresh_token:
+        type: string
+    type: object
+  internal_auth.RegisterRequest:
+    properties:
+      address:
+        type: string
+      birth_date:
+        type: string
+      dni:
+        type: string
+      email:
+        type: string
+      first_name:
+        type: string
+      has_pets:
+        type: boolean
+      is_owner:
+        type: boolean
+      is_smoker:
+        type: boolean
+      is_tenant:
+        type: boolean
+      maternal_last_name:
+        type: string
+      occupants:
+        type: integer
+      password:
+        type: string
+      paternal_last_name:
+        type: string
+      phone:
+        type: string
+    type: object
+  internal_auth.UserResponse:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      role:
+        type: string
+    type: object
+  internal_bookings.CreateRequest:
+    properties:
+      end_date:
+        type: string
+      guests:
+        type: integer
+      listing_id:
+        type: integer
+      start_date:
+        type: string
+    type: object
+  internal_bookings.ErrorResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  internal_bookings.Response:
+    properties:
+      created_at:
+        type: string
+      end_date:
+        type: string
+      guests:
+        type: integer
+      id:
+        type: integer
+      listing_id:
+        type: integer
+      listing_title:
+        type: string
+      owner_name:
+        type: string
+      owner_phone:
+        type: string
+      owner_whatsapp_url:
+        type: string
+      renter_email:
+        type: string
+      renter_id:
+        type: integer
+      renter_name:
+        type: string
+      renter_phone:
+        type: string
+      start_date:
+        type: string
+      status:
+        type: string
+    type: object
+  internal_bookings.StatusRequest:
+    properties:
+      status:
+        type: string
+    type: object
+  internal_listings.CreateRequest:
+    properties:
+      address:
+        type: string
+      amenities:
+        items:
+          type: string
+        type: array
+      area_m2:
+        type: number
+      bathrooms:
+        type: integer
+      bedrooms:
+        type: integer
+      currency:
+        type: string
+      description:
+        type: string
+      district:
+        type: string
+      images:
+        items:
+          type: string
+        type: array
+      operation_type:
+        type: string
+      price:
+        type: number
+      property_type:
+        type: string
+      province:
+        type: string
+      region:
+        type: string
+      status:
+        type: string
+      title:
+        type: string
+    type: object
+  internal_listings.ErrorResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  internal_listings.Response:
+    properties:
+      address:
+        type: string
+      amenities:
+        items:
+          type: string
+        type: array
+      area_m2:
+        type: number
+      bathrooms:
+        type: integer
+      bedrooms:
+        type: integer
+      created_at:
+        type: string
+      currency:
+        type: string
+      description:
+        type: string
+      district:
+        type: string
+      id:
+        type: integer
+      images:
+        items:
+          type: string
+        type: array
+      operation_type:
+        type: string
+      owner_id:
+        type: integer
+      owner_name:
+        type: string
+      owner_phone:
+        type: string
+      price:
+        type: number
+      property_type:
+        type: string
+      province:
+        type: string
+      region:
+        type: string
+      status:
+        type: string
+      title:
+        type: string
+      updated_at:
+        type: string
+      whatsapp_url:
+        type: string
+    type: object
+  internal_listings.UpdateRequest:
+    properties:
+      address:
+        type: string
+      amenities:
+        items:
+          type: string
+        type: array
+      area_m2:
+        type: number
+      bathrooms:
+        type: integer
+      bedrooms:
+        type: integer
+      currency:
+        type: string
+      description:
+        type: string
+      district:
+        type: string
+      images:
+        items:
+          type: string
+        type: array
+      operation_type:
+        type: string
+      price:
+        type: number
+      property_type:
+        type: string
+      province:
+        type: string
+      region:
+        type: string
+      status:
+        type: string
+      title:
+        type: string
+    type: object
+  internal_profiles.ErrorResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  internal_profiles.Response:
+    properties:
+      address:
+        type: string
+      birth_date:
+        type: string
+      completed_at:
+        type: string
+      contact_whatsapp:
+        type: boolean
+      dni:
+        type: string
+      first_name:
+        type: string
+      has_pets:
+        type: boolean
+      is_owner:
+        type: boolean
+      is_smoker:
+        type: boolean
+      is_tenant:
+        type: boolean
+      maternal_last_name:
+        type: string
+      occupants:
+        type: integer
+      paternal_last_name:
+        type: string
+      phone:
+        type: string
+      status:
+        type: string
+      user_id:
+        type: integer
+    type: object
+  internal_profiles.SaveRequest:
+    properties:
+      address:
+        type: string
+      birth_date:
+        type: string
+      contact_whatsapp:
+        type: boolean
+      dni:
+        type: string
+      first_name:
+        type: string
+      has_pets:
+        type: boolean
+      is_owner:
+        type: boolean
+      is_smoker:
+        type: boolean
+      is_tenant:
+        type: boolean
+      maternal_last_name:
+        type: string
+      occupants:
+        type: integer
+      paternal_last_name:
+        type: string
+      phone:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: API de autenticación y perfil para AlquilerPeru.
+  title: AlquilerPeru API
+  version: "1.0"
+paths:
+  /api/v1/admin/users:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_admin.UserResponse'
+            type: array
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_admin.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_admin.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Listar usuarios
+      tags:
+      - admin
+  /api/v1/admin/users/{id}/status:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID de usuario
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Nuevo estado
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_admin.StatusRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_admin.UserResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_admin.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_admin.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_admin.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_admin.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Activar o deshabilitar usuario
+      tags:
+      - admin
+  /api/v1/auth/login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Credenciales
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_auth.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_auth.AuthResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_auth.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_auth.ErrorResponse'
+      summary: Iniciar sesión
+      tags:
+      - auth
+  /api/v1/auth/logout:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Refresh token
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_auth.LogoutRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Cerrar sesión y revocar refresh token
+      tags:
+      - auth
+  /api/v1/auth/me:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_auth.UserResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_auth.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Obtener usuario autenticado
+      tags:
+      - auth
+  /api/v1/auth/password:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Contraseña actual y nueva
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_auth.ChangePasswordRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_auth.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_auth.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Cambiar contraseña
+      tags:
+      - auth
+  /api/v1/auth/refresh:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Refresh token
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_auth.RefreshRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_auth.AuthResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_auth.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_auth.ErrorResponse'
+      summary: Renovar access token con refresh token
+      tags:
+      - auth
+  /api/v1/auth/register:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Datos de registro y perfil
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_auth.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/internal_auth.AuthResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_auth.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/internal_auth.ErrorResponse'
+      summary: Registrar usuario con perfil
+      tags:
+      - auth
+  /api/v1/bookings:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Datos de reserva
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_bookings.CreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/internal_bookings.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_bookings.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_bookings.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/internal_bookings.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Crear reserva (solo alquiler)
+      tags:
+      - bookings
+  /api/v1/bookings/{id}/status:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Estado
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_bookings.StatusRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_bookings.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_bookings.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_bookings.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_bookings.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_bookings.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Cambiar estado de reserva
+      tags:
+      - bookings
+  /api/v1/contact:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_admin.ContactResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_admin.ErrorResponse'
+      summary: Correo de contacto del administrador
+      tags:
+      - system
+  /api/v1/listings:
+    get:
+      parameters:
+      - description: rent o sale
+        in: query
+        name: operation_type
+        type: string
+      - description: Tipo de inmueble
+        in: query
+        name: property_type
+        type: string
+      - description: Región
+        in: query
+        name: region
+        type: string
+      - description: Provincia
+        in: query
+        name: province
+        type: string
+      - description: Distrito
+        in: query
+        name: district
+        type: string
+      - description: Precio mínimo
+        in: query
+        name: min_price
+        type: number
+      - description: Precio máximo
+        in: query
+        name: max_price
+        type: number
+      - description: Dormitorios mínimos
+        in: query
+        name: bedrooms
+        type: integer
+      - description: Baños mínimos
+        in: query
+        name: bathrooms
+        type: integer
+      - description: Búsqueda por título o dirección
+        in: query
+        name: q
+        type: string
+      - description: Fecha inicio YYYY-MM-DD
+        in: query
+        name: start_date
+        type: string
+      - description: Fecha fin YYYY-MM-DD
+        in: query
+        name: end_date
+        type: string
+      - description: Página
+        in: query
+        name: page
+        type: integer
+      - description: Tamaño de página (máx 100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/alquilerbackend_internal_pagination.Result-internal_listings_Response'
+      summary: Listar publicaciones publicadas con filtros y paginación
+      tags:
+      - listings
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Datos de publicación
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_listings.CreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/internal_listings.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_listings.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_listings.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Crear publicación (alquiler o venta)
+      tags:
+      - listings
+  /api/v1/listings/{id}:
+    delete:
+      responses:
+        "204":
+          description: No Content
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_listings.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_listings.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_listings.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Eliminar publicación propia (o admin)
+      tags:
+      - listings
+    get:
+      parameters:
+      - description: ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_listings.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_listings.ErrorResponse'
+      summary: Obtener publicación por ID
+      tags:
+      - listings
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Datos
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_listings.UpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_listings.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_listings.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_listings.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_listings.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_listings.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Actualizar publicación propia (o admin)
+      tags:
+      - listings
+  /api/v1/listings/{id}/images:
+    post:
+      consumes:
+      - multipart/form-data
+      parameters:
+      - description: ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Imágenes (jpg, png, webp, máx 5MB c/u; se convierten a WebP)
+        in: formData
+        name: images
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_listings.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_listings.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_listings.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_listings.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_listings.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Subir fotos de una publicación
+      tags:
+      - listings
+  /api/v1/me/bookings:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_bookings.Response'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Listar mis reservas realizadas
+      tags:
+      - bookings
+  /api/v1/me/bookings/received:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_bookings.Response'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Listar reservas recibidas en mis publicaciones
+      tags:
+      - bookings
+  /api/v1/me/listings:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_listings.Response'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Listar mis publicaciones
+      tags:
+      - listings
+  /api/v1/me/profile:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_profiles.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_profiles.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_profiles.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Obtener perfil del usuario autenticado
+      tags:
+      - profile
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Datos de perfil
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_profiles.SaveRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_profiles.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_profiles.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_profiles.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/internal_profiles.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Crear o actualizar perfil del usuario autenticado
+      tags:
+      - profile
+  /health:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Healthcheck
+      tags:
+      - system
+securityDefinitions:
+  BearerAuth:
+    description: Bearer {token}
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

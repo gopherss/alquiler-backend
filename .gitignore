@@ -1,0 +1,6 @@
+.env
+AlquilerBackend
+uploads/
+*.exe
+*.test
+*.out
