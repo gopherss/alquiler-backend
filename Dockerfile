@@ -10,6 +10,7 @@ RUN apk add --no-cache ca-certificates
 WORKDIR /app
 COPY --from=builder /app/api /app/api
 COPY migrations /app/migrations
+COPY docs /app/docs
 ENV PORT=1323 \
     APP_ENV=production \
     MIGRATIONS_PATH=file://migrations
